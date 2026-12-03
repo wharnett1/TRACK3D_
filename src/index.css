@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #09090b;
+  --color-surface: #141417;
+  --color-surface-2: #1c1c21;
+  --color-line: #2a2a31;
+  --color-muted: #8b8b96;
+  --color-ink: #f4f4f5;
+  --color-accent: #a3e635;
+  --color-accent-ink: #1a2e05;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #7dd3fc;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* iOS zooms inputs under 16px; keep them at 16px+ (layered so utilities can go larger). */
+@layer base {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+/* Keeps fixed/sticky chrome on screen when iOS leaves the viewport panned after
+   the keyboard closes (see src/lib/viewport.ts). --vv-shift is normally 0. */
+.vv-pin {
+  transform: translate3d(0, var(--vv-shift, 0px), 0);
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.animate-sheet {
+  animation: sheet-up 180ms ease-out;
+}
